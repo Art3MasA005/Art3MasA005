@@ -32,79 +32,47 @@ I build **cross-platform mobile applications** and the **intelligence that runs 
 
 **Languages**
 
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![Assembly](https://img.shields.io/badge/Assembly-6E4C13?style=flat-square&logo=gnu&logoColor=white)
+<img src="https://go-skill-icons.vercel.app/api/icons?i=dart,py,java,c,cpp,bash,assembly" alt="Dart, Python, Java, C, C++, Bash, Assembly" title="Dart, Python, Java, C, C++, Bash, Assembly" />
 
 **Mobile &amp; Frontend**
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
-![BLoC](https://img.shields.io/badge/BLoC-2C5BB4?style=flat-square&logo=flutter&logoColor=white)
-![Riverpod](https://img.shields.io/badge/Riverpod-1F6FEB?style=flat-square&logo=flutter&logoColor=white)
-![GetX](https://img.shields.io/badge/GetX-8A2BE2?style=flat-square&logo=flutter&logoColor=white)
-![Drift](https://img.shields.io/badge/Drift-0175C2?style=flat-square&logo=dart&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+<img src="https://go-skill-icons.vercel.app/api/icons?i=flutter,nextjs" alt="Flutter, Next.js" title="Flutter, Next.js" />
+
+<sub>Also: Riverpod · BLoC · GetX · Drift</sub>
 
 **Machine Learning &amp; AI**
 
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![TF Lite](https://img.shields.io/badge/TensorFlow_Lite-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![ONNX](https://img.shields.io/badge/ONNX-005CED?style=flat-square&logo=onnx&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/Classical_ML-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square&logo=python&logoColor=white)
+<img src="https://go-skill-icons.vercel.app/api/icons?i=pytorch,tensorflow,sklearn,numpy,pandas,matplotlib" alt="PyTorch, TensorFlow, scikit-learn, NumPy, pandas, Matplotlib" title="PyTorch, TensorFlow, scikit-learn, NumPy, pandas, Matplotlib" />
+
+<sub>Also: TensorFlow Lite · ONNX</sub>
 
 *Custom datasets · leakage audits · probability calibration · quantization for on-device inference*
 
 **LLM &amp; Retrieval**
 
-![RAG](https://img.shields.io/badge/RAG-1F6FEB?style=flat-square)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+<img src="https://go-skill-icons.vercel.app/api/icons?i=langchain,n8n,claude,chatgpt,gemini,groq,grok" alt="LangChain, n8n, Claude, OpenAI, Gemini, Groq, Grok" title="LangChain, n8n, Claude, OpenAI, Gemini, Groq, Grok" />
 
-![Claude](https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-F55036?style=flat-square&logo=groq&logoColor=white)
-![Grok](https://img.shields.io/badge/Grok-000000?style=flat-square&logo=x&logoColor=white)
-![OpenRouter](https://img.shields.io/badge/OpenRouter-6566F1?style=flat-square&logo=openrouter&logoColor=white)
+<sub>Also: RAG · OpenRouter</sub>
 
 *Hybrid dense + lexical retrieval · reciprocal rank fusion · reranking · cross-lingual embeddings · grounded answers with page-level citations*
 
 **APIs &amp; Protocols**
 
-![REST API](https://img.shields.io/badge/REST_API-005571?style=flat-square&logo=json&logoColor=white)
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat-square&logo=graphql&logoColor=white)
-![WebSocket](https://img.shields.io/badge/WebSocket-010101?style=flat-square&logo=socketdotio&logoColor=white)
-![Webhooks](https://img.shields.io/badge/Webhooks-2C3E50?style=flat-square)
-![LiveKit](https://img.shields.io/badge/LiveKit-1F1F1F?style=flat-square&logo=webrtc&logoColor=white)
+<img src="https://go-skill-icons.vercel.app/api/icons?i=graphql,websocket" alt="GraphQL, WebSocket" title="GraphQL, WebSocket" />
+
+<sub>Also: REST APIs · Webhooks · LiveKit</sub>
 
 **Backend &amp; Data**
 
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![pgvector](https://img.shields.io/badge/pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+<img src="https://go-skill-icons.vercel.app/api/icons?i=fastapi,supabase,postgres,firebase,sqlite,mongodb,mysql" alt="FastAPI, Supabase, PostgreSQL, Firebase, SQLite, MongoDB, MySQL" title="FastAPI, Supabase, PostgreSQL, Firebase, SQLite, MongoDB, MySQL" />
+
+<sub>Also: pgvector</sub>
 
 **Design &amp; Tools**
 
-![Claude Design](https://img.shields.io/badge/Claude_Design-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![Google Stitch](https://img.shields.io/badge/Google_Stitch-4285F4?style=flat-square&logo=google&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Android Studio](https://img.shields.io/badge/Android_Studio-3DDC84?style=flat-square&logo=androidstudio&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+<img src="https://go-skill-icons.vercel.app/api/icons?i=git,androidstudio,vscode,postman,linux" alt="Git, Android Studio, VS Code, Postman, Linux" title="Git, Android Studio, VS Code, Postman, Linux" />
+
+<sub>Also: Claude Design · Google Stitch</sub>
 
 ---
 
