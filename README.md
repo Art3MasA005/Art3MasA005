@@ -420,9 +420,9 @@ Photograph a leaf, find out what is wrong with it — **offline, in Bangla or En
 
 <p align="center">
   <img src="assets/cropdoctor/splash.gif" width="155" alt="Launch animation" />
-  <img src="assets/cropdoctor/signin.webp" width="155" alt="Sign in" />
-  <img src="assets/cropdoctor/signup.webp" width="155" alt="Create account" />
-  <img src="assets/cropdoctor/home.webp" width="155" alt="Home: pick a crop and see the last scan" />
+  <img src="assets/cropdoctor/signin.gif" width="155" alt="Sign in, with swaying leaves" />
+  <img src="assets/cropdoctor/signup.gif" width="155" alt="Create account" />
+  <img src="assets/cropdoctor/home.gif" width="155" alt="Home: pick a crop and see the last scan" />
 </p>
 
 <p align="center"><sub>Diagnosis, Grad-CAM, sourced treatment and the other screens are in the <a href="https://github.com/Art3MasA005/crop-doctor-bd#what-the-app-does">repository</a> and on my <a href="https://codewithyeasir.vercel.app/#projects">portfolio</a>.</sub></p>
