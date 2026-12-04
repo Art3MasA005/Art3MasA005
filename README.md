@@ -381,22 +381,40 @@ Eleven questions, no blood test, about two minutes — and back comes a **calibr
 
 ### 🌾 Crop Doctor BD — On-Device Plant Disease Detection
 
-`Python` `TensorFlow Lite` `Flutter`
+`Python` `TensorFlow` `TFLite` `Flutter` `Riverpod`
 
-Offline plant disease classification for Bangladeshi crops — rice, potato, tomato and corn across **18 classes**, running entirely on-device with no network at inference.
+Photograph a leaf, find out what is wrong with it — **offline, in Bangla or English**. An Android app for farmers in Bangladesh that recognises 14 diseases and healthy leaves across rice, potato, tomato and corn, entirely on the phone.
 
-Most plant-disease projects report 99% on PlantVillage and stop. That number is an artefact — those are single leaves on uniform lab backgrounds, and such models routinely collapse on a real photo taken in a field. **This project treats that gap as the actual problem:**
+- 🔍 **Shows where it looked** — a Grad-CAM overlay keeps the part of the leaf the model used bright and dims the rest, computed on the phone by a second INT8 model
+- 🤚 **Says when it is not sure** — below 60% confidence it names no disease and asks for a better photo; anything that is not a supported leaf is turned away
+- 📖 **Quotes its advice** — symptoms, treatment and prevention quoted word for word in Bangla from BRRI, BARI, BWMRI and DAE, with the page; where no source exists it says *Not verified yet*
+- 📊 **Honest about accuracy** — a *How reliable is this?* screen shows field and lab accuracy per crop, and what the app cannot do
 
-| | Typical approach | This project |
-|---|---|---|
-| Test data | Random split of lab images | Separate held-out **field** test set |
-| Reported metric | One aggregate accuracy | Lab **and** field, plus per-crop |
-| Duplicates | Ignored | Perceptual-hash grouped, leakage asserted |
-| Unknown input | Confidently misdiagnosed | `not_a_leaf` / `other_plant` classes + abstain threshold |
-| Deployment | `model.h5` in the repo | INT8 TFLite, benchmarked for size and latency |
-| Explainability | None | Grad-CAM overlays, including failure cases |
+<p align="center">
+  <img src="assets/cropdoctor/splash.gif" width="155" alt="Launch animation into sign-in" />
+  <img src="assets/cropdoctor/result.webp" width="155" alt="Diagnosis with a certainty band" />
+  <img src="assets/cropdoctor/gradcam.webp" width="155" alt="Where the model looked" />
+  <img src="assets/cropdoctor/treatment.webp" width="155" alt="Treatment quoted from BRRI" />
+  <img src="assets/cropdoctor/not_sure.webp" width="155" alt="Not sure: retake tips" />
+</p>
 
-*Status: ML pipeline complete and verified end-to-end; Flutter client in progress.*
+**Model results** — EfficientNetV2-B0, scored on photos it never trained on (the INT8 build shipped in the app is within 0.5 points on field photos)
+
+| Test set | Accuracy |
+|---|---|
+| Real field photos (`test_field`, 1,189) | **83%** |
+| Lab photos (`test_lab`, 1,515) | 94% |
+| Rice / tomato field photos (`test_field`) | 94% / 45% |
+| Non-leaf photos turned away (`test_field`, 360) | 99% |
+
+**Worth reading about: the lab → field gap**
+
+- **Lab accuracy is not the real number.** Most plant-disease projects report ~99% on PlantVillage — single leaves on plain backgrounds — and stop. This one holds out a separate set of real field photos, reports it first, and shows it inside the app.
+- **The per-crop split tells the truth the average hides.** Rice, the only crop with real Bangladeshi field training data, works (94%). Tomato, trained mostly on lab images, does not yet (45%). Same model, same test set.
+
+**Engineering** — near-duplicate grouping with a leakage assertion that refuses to write a bad split · INT8 calibrated on field and lab images · inference and Grad-CAM in background isolates, raw 0–255 pixels with a test that fails if anything normalises them · SQLite history · EN + BN · **42 Python tests, 227 Flutter tests including screen goldens**.
+
+> Decision support, not a diagnosis. Treatment with financial consequences should be confirmed with an agricultural extension officer.
 
 🔗 [Repository](https://github.com/Art3MasA005/crop-doctor-bd)
 
