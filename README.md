@@ -363,18 +363,19 @@ Eleven questions, no blood test, about two minutes — and back comes a **calibr
   <img src="assets/diavision/tracker.webp" width="155" alt="Calorie and carb tracker" />
 </p>
 
-**Model results**
+**Model results** — held out by whole NHANES cycle, scored on the people the app is for: 18,568 adults with no diabetes diagnosis (931 undiagnosed cases)
 
 | Metric | Value |
 |---|---|
-| AUC-ROC | **0.810** |
-| Sensitivity / specificity at shipped threshold | **85.1% / 66.9%** |
-| Expected calibration error | **0.020** |
+| AUC-ROC (2011–2018, out-of-cycle) | **0.759** |
+| AUC-ROC on new 2021–2023 data | **0.764** |
+| Observed : expected cases (1.0 = perfect) | **0.94** |
+| Expected calibration error | **0.004** |
 
-**Two decisions worth reading about**
+**Worth reading about: I audited my own model**
 
-- **I rejected a 0.94 AUC model.** Three extra features would have lifted the headline from 0.806 to 0.9365 — and made it *0.18 AUC worse* on people who have never been screened, which is exactly who the product is for. Leakage audit, documented.
-- **Waist beat volume.** Training on 5,843 NHANES rows (89% waist circumference) beat 437,000 pooled rows (1.2%) on the metric that mattered — 66.9% vs 52.9% specificity at 85% sensitivity.
+- **The first numbers did not hold up.** The model first reported AUC 0.810 with 85.1% / 66.9% sensitivity / specificity. Re-checked properly, those came from a cut-off chosen on the test set, a model comparison across different test sets, and a cut-off re-tuned on external data. The first model also told undiagnosed users their risk was about three times higher than it really was.
+- **The fix was calibration, not a bigger model.** Recalibrating on undiagnosed adults brought observed : expected from 0.33 to 0.94, under a testing plan locked in Git before the new data was opened. A plain logistic regression did as well (0.757). Full write-up in [Research](#research).
 
 **Engineering** — FastAPI + PostgreSQL with alembic migrations and row-level security · Flutter client in EN + BN, light + dark · vision and coach on an LLM through OpenRouter, behind red-flag, medication and dose guards · **179 backend tests, 73 Flutter tests including 44 screen goldens** · feature contract frozen in `feature_spec.json` before the schema was written against it.
 
@@ -440,6 +441,50 @@ DNA sequence similarity analysis using the **Longest Common Subsequence (LCS)** 
 ---
 
 ## Research
+
+### 🩺 Auditing an App-Based Screener for Undiagnosed Diabetes: Pre-specified Internal–External and Temporal Validation across Five NHANES Cycles
+
+`Journal manuscript` `Clinical Prediction Models` `Calibration` `Model Validation` `TRIPOD+AI`
+
+*December 2026 · manuscript in preparation · [DiaVision code](https://github.com/Art3MasA005/DiaVision)*
+
+**In one sentence:** I went back and checked the diabetes risk model I had built for my own app, found that most of its impressive accuracy came from mistakes in how I had tested it, fixed the real problem, and then tested the fixed model properly on data from 2011 to 2023.
+
+**The problem.** Many people have diabetes and do not know it. Screening apps ask a few simple questions (age, weight, waist size, family history, exercise) and estimate a person's risk, so they know whether to get a blood test. These apps often report strong accuracy numbers, but almost nobody checks them. My app, DiaVision, reported an AUC of 0.810, with 85.1% sensitivity and 66.9% specificity. *(AUC measures how well a model ranks people: 0.5 is a coin flip, 1.0 is perfect.)*
+
+**What I found when I audited my own model**
+
+- **The cut-off was chosen using the test data.** That is like seeing the exam answers before the exam. Chosen correctly, specificity drops from 66.9% to 61.6%.
+- **A model comparison was unfair.** I had claimed one training dataset beat another, but the two models were tested on different people. Tested on the same people, there was no real difference (AUC 0.810 vs 0.807).
+- **The Bangladesh result was re-tuned.** On a Bangladeshi dataset I had adjusted the cut-off to that data. With the original cut-off, the model caught 4.7% of cases, not 86.6%.
+- **A "leakage" claim rested on only 16 cases.** With 318 cases, the effect disappeared.
+- **A real defect.** The app is used by people who have *not* been diagnosed. For them the model said the risk was about **three times higher** than it really was.
+
+**How I tested the fixed model**
+
+1. I wrote the full testing plan first and locked it in Git *before* touching the new data, so I could not change the rules after seeing the results.
+2. I used four rounds of the US national health survey NHANES (2011–2018). I trained on three rounds and tested on the fourth, then rotated, so every person was tested by a model that had never seen their round.
+3. I scored only the people the app is meant for: **18,568 adults without a diabetes diagnosis, 931 of whom had undiagnosed diabetes**.
+4. Finally, I tested the frozen model **once** on brand-new data from 2021–2023 and on a Bangladeshi dataset.
+
+**Results**
+
+| | Original model | Fixed model |
+|---|---|---|
+| Ranking ability (AUC) | 0.752 | **0.759** |
+| Predicted vs real number of cases (1.0 = perfect) | 0.33 (3× too high) | **0.94** |
+| Calibration error (lower is better) | 0.103 | **0.004** |
+| AUC on new 2021–2023 data | 0.761 | **0.764** |
+
+- Why is the original model 0.752 here and not 0.810? The old number was measured on all adults, including people already diagnosed, who are easier to spot. Here it is measured only on the undiagnosed, where the task is harder.
+- The fixed model ranks people about as well as before, but **its risk numbers can now be believed**, and this held on the newer 2021–2023 data.
+- A simple logistic regression did just as well (AUC 0.757). **Machine learning added nothing** over the classic method.
+- On the same people, the model beat two widely used risk scores (IDRS 0.721, FINDRISC 0.742) and matched the ADA risk test (0.761).
+- **Where it falls short:** it works poorly for adults over 60 (AUC 0.62) and on the Bangladeshi data (AUC 0.63), where people are much leaner and most participants are women. It needs local data before it can be trusted there.
+
+**What this shows.** The fix that mattered was not a fancier model. It was calibrating the model on the people who actually use the app. A screening app should be judged on whether its risk numbers are true for its users, with cut-offs chosen away from the test data and a simple logistic regression as a baseline.
+
+---
 
 ### 🛡️ NOVA — Novelty-aware, Open-world, Validated Adaptation for Network Intrusion Detection under Delayed and Scarce Labels
 
