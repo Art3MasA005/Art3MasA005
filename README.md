@@ -108,7 +108,95 @@ I build **cross-platform mobile applications** and the **intelligence that runs 
 
 ---
 
-## Featured Projects
+## 📱 Mobile Apps — Flutter
+
+Flutter apps built for real users: a bilingual digital wallet, a small-business ledger and a multi-vendor marketplace.
+
+### 💜 Lumo — Bilingual Digital Wallet on a Double-Entry Ledger
+
+`Flutter` `Riverpod 3` `go_router` `Supabase` `PostgreSQL` `ML Kit` `local_auth`
+
+> 🔒 **Private repository.** Complete: Flutter app and Supabase backend. Bank, card and payment-gateway connections are simulated, so no real money moves.
+
+A digital wallet in **English and Bangla**, built on a PostgreSQL double-entry ledger. Highlights:
+
+- 💸 **Payments that can't charge twice** — send, cash out, request, pay bills and add money; each transfer is written as balanced ledger entries, and a retried payment is applied only once
+- 📷 **ID scanning on the device** — photograph a national ID or passport and the number and date of birth fill themselves in, marked *Auto-filled*
+- 🔐 **PIN checked on the server** — Face ID or PIN unlock; the PIN is stored as a bcrypt hash, and each run of wrong tries locks it for longer
+- 📱 **Trusted devices** — see every signed-in phone with its country, sign one out remotely, and get an alert when a new one signs in
+- 🎯 **Goals, splits and schedules** — savings goals, bill splits, money requests and scheduled payments, plus a dark theme
+
+<p align="center">
+  <img src="assets/lumo/splash.gif" width="155" alt="Launch animation: the card mark fades in, then the Lumo wordmark, then Welcome back and the PIN pad" />
+  <img src="assets/lumo/home.webp" width="155" alt="Home wallet" />
+  <img src="assets/lumo/kyc_filled.webp" width="155" alt="NID details read from the photo" />
+  <img src="assets/lumo/send_done.webp" width="155" alt="Send successful" />
+  <img src="assets/lumo/cards.webp" width="155" alt="Cards and limits" />
+</p>
+
+**What it does**
+
+| | |
+|---|---|
+| Identity (KYC) | NID or passport photo from the camera or gallery; the number and date of birth are read on the device and marked *Auto-filled*, then a 4-step face scan, then submitted for review |
+| Money flows | Send, cash out, request, pay bill, and add money from a linked bank, card or mobile wallet — keypad, review, slide to confirm, PIN or Face ID, receipt |
+| Saving & sharing | Savings goals you can pay into and withdraw from, bill splits that can be cancelled, money requests, and scheduled payments you can edit or delete |
+| Insights | Spending by week, month and year and by category, worked out on the server; activity with search |
+| Cards | Debit, virtual and savings cards; reveal, freeze, per-transaction and daily limits |
+| Security | Email-code sign-in, server-checked PIN with growing lockout, trusted devices with remote sign-out, new-device alerts, auto-lock after 5 minutes away, app preview hidden in Recents |
+| Bilingual | Every screen in English or Bangla, including Bangla digits, in light or dark theme, at 200% text size and with reduced motion |
+
+**Engineering worth reading about**
+
+- **A ledger that has to balance.** Every transfer writes debit and credit entries, and deferred constraint triggers reject, at commit, any transaction whose entries don't sum to zero. Wallet rows are locked (`SELECT … FOR UPDATE`), so parallel payments from one wallet can't overspend; this was tested by firing concurrent requests at the live API. A nightly pg_cron job rebuilds each balance from its entries and records any mismatch.
+- **Idempotent money moves.** Each payment carries an idempotency key, so a repeated request returns the first result instead of moving money again.
+- **The database decides.** Row Level Security is on every table; the app calls 45 Postgres functions and never writes to a table directly. Fees, daily and monthly limits and rate limits are enforced in the database, and moving money needs a short-lived grant from a correct PIN.
+- **Signing a device out really ends it.** Its session is closed and its refresh tokens revoked on the server, so that phone can no longer refresh its session or pass the PIN check.
+- **ID photos never leave the phone.** On-device text recognition, then a parser for the NID label and 10/13/17-digit numbers, or the passport MRZ with its 7-3-1 check digits. It corrects common OCR slips and refuses impossible or under-18 birth dates instead of filling them in.
+- **Layered, with dependency inversion (SOLID).** Clean Architecture-style layers: screens → Riverpod controllers → repository interfaces, with Supabase, demo and empty implementations behind each. The domain layer is pure Dart, and the same UI runs offline in demo mode or against the live backend.
+- **Tested at both ends.** **983 Flutter tests** use fakes for biometrics, camera and text recognition, and SQL tests run against the real database inside transactions that are rolled back.
+
+---
+
+### 📒 Ledgerly — Small Business Ledger for Bangladesh (v2.0.1)
+
+`Flutter` `Riverpod 3` `Drift/SQLite` `Firebase Auth` `Cloud Firestore` `Cloud Functions`
+
+A shopkeeper's credit book (*baki khata*) on the phone. Customers and suppliers, who owes whom, daily cash, invoices and stock — in **Bangla or English**, and fully usable with **no internet connection**. Every entry is written to a local SQLite database first; the cloud is a backup, never a dependency.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/home.png" width="155" alt="Ledger home" />
+  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/party_ledger.png" width="155" alt="Customer ledger" />
+  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/cashbox.png" width="155" alt="Cashbox" />
+  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/analytics.png" width="155" alt="Analytics" />
+  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/menu.png" width="155" alt="Menu" />
+</p>
+
+**What it does**
+
+| | |
+|---|---|
+| Customer & supplier ledger | Running balance per party, cash sales, photo of the paper receipt, built-in calculator keypad |
+| Cashbox | Daily in/out by category, and reconciliation against the cash actually in the drawer |
+| Invoices & statements | Itemised invoices and party statements as A4 PDFs with one shared branded header, ready to share |
+| Stock, notes, analytics | Stock in/out per product, business notes, and growth charts drawn with `CustomPainter` |
+| Multi-business | Several shops in one account, each with its own isolated books |
+| Bilingual | Every screen, amount and date in Bangla or English, switchable at any time |
+
+**Problems worth reading about**
+
+- **A backup that silently stopped working.** A Firestore document is capped at 1 MiB, so a single-document backup works in testing and then quietly stops uploading once a real shop's ledger grows. Backups are now gzip-compressed JSON split into sub-1 MB parts, with photos chunked the same way.
+- **"Couldn't read the cloud" is not "there is no backup."** Treating a network error as an empty cloud starts a blank ledger that then overwrites the real one. Read failures are thrown, never defaulted, and every backup carries an id, so a phone refuses to upload over a backup written by another phone it hasn't seen yet.
+- **Two phones, one account, no ping-pong.** A restore fires the same database-change events as a user edit; without suppression, two phones would keep re-uploading each other's data. Restores are fenced off from the auto-backup trigger.
+- **Shared phones can't leak data.** The local database records which account owns it, and the local backup file is scoped to the signed-in account, so signing in as someone else never surfaces the previous user's books.
+
+**Engineering** — feature-first structure across 12 modules · Drift schema v8 with migrations · per-user Firestore security rules.
+
+*Status: v2.0.1 is preparing for its first Google Play release; the repository still holds the earlier v1 snapshot until then.*
+
+🔗 [Repository](https://github.com/Art3MasA005/Ledgerly-Business-Finance-Manager)
+
+---
 
 ### 🌿 AmarPlants — E-commerce Mobile App
 
@@ -120,7 +208,22 @@ Designed and built the **Flutter mobile app** for a multi-vendor e-commerce mark
 
 <img src="assets/amarplants-showcase.webp" alt="AmarPlants" />
 
+<details>
+<summary><b>More Flutter projects</b></summary>
+
+<br>
+
+- **E-commerce App** — Flutter storefront with cart, checkout and order flow
+- **WhatsApp Clone** — messaging UI and real-time chat implementation
+- **Flutter ToDo App** — task manager with local persistence
+
+</details>
+
 ---
+
+## 🤖 AI, Machine Learning &amp; Automation
+
+AI agents and n8n workflows that do real work, retrieval across Bangla and English, and models judged on the data they will actually meet.
 
 ### 📞 KothaAI VoiceDesk — Bangla AI Call Agent for Online Shops
 
@@ -183,52 +286,6 @@ A personal assistant you talk to on **Telegram or web chat**. Send a text, a voi
 
 ---
 
-### 💜 Lumo — Bilingual Digital Wallet on a Double-Entry Ledger
-
-`Flutter` `Riverpod 3` `go_router` `Supabase` `PostgreSQL` `ML Kit` `local_auth`
-
-> 🔒 **Private repository.** Complete: Flutter app and Supabase backend. Bank, card and payment-gateway connections are simulated, so no real money moves.
-
-A digital wallet in **English and Bangla**, built on a PostgreSQL double-entry ledger. Highlights:
-
-- 💸 **Payments that can't charge twice** — send, cash out, request, pay bills and add money; each transfer is written as balanced ledger entries, and a retried payment is applied only once
-- 📷 **ID scanning on the device** — photograph a national ID or passport and the number and date of birth fill themselves in, marked *Auto-filled*
-- 🔐 **PIN checked on the server** — Face ID or PIN unlock; the PIN is stored as a bcrypt hash, and each run of wrong tries locks it for longer
-- 📱 **Trusted devices** — see every signed-in phone with its country, sign one out remotely, and get an alert when a new one signs in
-- 🎯 **Goals, splits and schedules** — savings goals, bill splits, money requests and scheduled payments, plus a dark theme
-
-<p align="center">
-  <img src="assets/lumo/splash.gif" width="155" alt="Launch animation: the card mark fades in, then the Lumo wordmark, then Welcome back and the PIN pad" />
-  <img src="assets/lumo/home.webp" width="155" alt="Home wallet" />
-  <img src="assets/lumo/kyc_filled.webp" width="155" alt="NID details read from the photo" />
-  <img src="assets/lumo/send_done.webp" width="155" alt="Send successful" />
-  <img src="assets/lumo/cards.webp" width="155" alt="Cards and limits" />
-</p>
-
-**What it does**
-
-| | |
-|---|---|
-| Identity (KYC) | NID or passport photo from the camera or gallery; the number and date of birth are read on the device and marked *Auto-filled*, then a 4-step face scan, then submitted for review |
-| Money flows | Send, cash out, request, pay bill, and add money from a linked bank, card or mobile wallet — keypad, review, slide to confirm, PIN or Face ID, receipt |
-| Saving & sharing | Savings goals you can pay into and withdraw from, bill splits that can be cancelled, money requests, and scheduled payments you can edit or delete |
-| Insights | Spending by week, month and year and by category, worked out on the server; activity with search |
-| Cards | Debit, virtual and savings cards; reveal, freeze, per-transaction and daily limits |
-| Security | Email-code sign-in, server-checked PIN with growing lockout, trusted devices with remote sign-out, new-device alerts, auto-lock after 5 minutes away, app preview hidden in Recents |
-| Bilingual | Every screen in English or Bangla, including Bangla digits, in light or dark theme, at 200% text size and with reduced motion |
-
-**Engineering worth reading about**
-
-- **A ledger that has to balance.** Every transfer writes debit and credit entries, and deferred constraint triggers reject, at commit, any transaction whose entries don't sum to zero. Wallet rows are locked (`SELECT … FOR UPDATE`), so parallel payments from one wallet can't overspend; this was tested by firing concurrent requests at the live API. A nightly pg_cron job rebuilds each balance from its entries and records any mismatch.
-- **Idempotent money moves.** Each payment carries an idempotency key, so a repeated request returns the first result instead of moving money again.
-- **The database decides.** Row Level Security is on every table; the app calls 45 Postgres functions and never writes to a table directly. Fees, daily and monthly limits and rate limits are enforced in the database, and moving money needs a short-lived grant from a correct PIN.
-- **Signing a device out really ends it.** Its session is closed and its refresh tokens revoked on the server, so that phone can no longer refresh its session or pass the PIN check.
-- **ID photos never leave the phone.** On-device text recognition, then a parser for the NID label and 10/13/17-digit numbers, or the passport MRZ with its 7-3-1 check digits. It corrects common OCR slips and refuses impossible or under-18 birth dates instead of filling them in.
-- **Layered, with dependency inversion (SOLID).** Clean Architecture-style layers: screens → Riverpod controllers → repository interfaces, with Supabase, demo and empty implementations behind each. The domain layer is pure Dart, and the same UI runs offline in demo mode or against the live backend.
-- **Tested at both ends.** **983 Flutter tests** use fakes for biometrics, camera and text recognition, and SQL tests run against the real database inside transactions that are rolled back.
-
----
-
 ### 🤖 Sora — Self-Hosted Personal AI Assistant
 
 `Python` `FastAPI` `Flutter` `PostgreSQL` `pgvector` `Android` `Windows`
@@ -261,45 +318,88 @@ A **full-stack, self-hosted AI assistant** that runs on a personal Windows PC an
 **Stack** — FastAPI + PostgreSQL/pgvector backend · Flutter for Android and Windows · Java Android accessibility service for the background phone link · Python PC agent (keyboard, mouse, files, browser, VS Code) · custom ONNX wake-word model · OpenAI-compatible LLM interface (any provider)
 
 🔗 [Repository](https://github.com/Art3MasA005/sora-assistant)
+
 ---
 
-### 📒 Ledgerly — Small Business Ledger for Bangladesh (v2.0.1)
+### 🌾 Crop Doctor BD — On-Device Plant Disease Detection
 
-`Flutter` `Riverpod 3` `Drift/SQLite` `Firebase Auth` `Cloud Firestore` `Cloud Functions`
+`Python` `TensorFlow` `TFLite` `Flutter` `Riverpod`
 
-A shopkeeper's credit book (*baki khata*) on the phone. Customers and suppliers, who owes whom, daily cash, invoices and stock — in **Bangla or English**, and fully usable with **no internet connection**. Every entry is written to a local SQLite database first; the cloud is a backup, never a dependency.
+Photograph a leaf, find out what is wrong with it — **offline, in Bangla or English**. An Android app for farmers in Bangladesh that recognises 14 diseases and healthy leaves across rice, potato, tomato and corn, entirely on the phone.
+
+- 🔍 **Shows where it looked** — a Grad-CAM overlay keeps the part of the leaf the model used bright and dims the rest, computed on the phone by a second INT8 model
+- 🤚 **Says when it is not sure** — below 60% confidence it names no disease and asks for a better photo; anything that is not a supported leaf is turned away
+- 📖 **Quotes its advice** — symptoms, treatment and prevention quoted word for word from BRRI, BARI, BWMRI and DAE, with the page: the Bangla original, or a marked English translation that keeps every dose as printed; where no source exists it says *Not verified yet*
+- 📊 **Honest about accuracy** — a *How reliable is this?* screen shows field and lab accuracy per crop, and what the app cannot do
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/home.png" width="155" alt="Ledger home" />
-  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/party_ledger.png" width="155" alt="Customer ledger" />
-  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/cashbox.png" width="155" alt="Cashbox" />
-  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/analytics.png" width="155" alt="Analytics" />
-  <img src="https://raw.githubusercontent.com/Art3MasA005/Ledgerly-Business-Finance-Manager/master/docs/screenshots/menu.png" width="155" alt="Menu" />
+  <img src="assets/cropdoctor/splash.gif" width="155" alt="Launch animation" />
+  <img src="assets/cropdoctor/signin.gif" width="155" alt="Sign in, with swaying leaves" />
+  <img src="assets/cropdoctor/signup.gif" width="155" alt="Create account" />
+  <img src="assets/cropdoctor/home.gif" width="155" alt="Home: pick a crop and see the last scan" />
 </p>
 
-**What it does**
+<p align="center"><sub>Diagnosis, Grad-CAM, sourced treatment and the other screens are in the <a href="https://github.com/Art3MasA005/crop-doctor-bd#what-the-app-does">repository</a> and on my <a href="https://codewithyeasir.vercel.app/#projects">portfolio</a>.</sub></p>
 
-| | |
+**Model results** — EfficientNetV2-B0, scored on photos it never trained on (the INT8 build shipped in the app is within 0.5 points on field photos)
+
+| Test set | Accuracy |
 |---|---|
-| Customer & supplier ledger | Running balance per party, cash sales, photo of the paper receipt, built-in calculator keypad |
-| Cashbox | Daily in/out by category, and reconciliation against the cash actually in the drawer |
-| Invoices & statements | Itemised invoices and party statements as A4 PDFs with one shared branded header, ready to share |
-| Stock, notes, analytics | Stock in/out per product, business notes, and growth charts drawn with `CustomPainter` |
-| Multi-business | Several shops in one account, each with its own isolated books |
-| Bilingual | Every screen, amount and date in Bangla or English, switchable at any time |
+| Real field photos (`test_field`, 1,189) | **83%** |
+| Lab photos (`test_lab`, 1,515) | 94% |
+| Rice / tomato field photos (`test_field`) | 94% / 45% |
+| Non-leaf photos turned away (`test_field`, 360) | 99% |
 
-**Problems worth reading about**
+**Worth reading about: the lab → field gap**
 
-- **A backup that silently stopped working.** A Firestore document is capped at 1 MiB, so a single-document backup works in testing and then quietly stops uploading once a real shop's ledger grows. Backups are now gzip-compressed JSON split into sub-1 MB parts, with photos chunked the same way.
-- **"Couldn't read the cloud" is not "there is no backup."** Treating a network error as an empty cloud starts a blank ledger that then overwrites the real one. Read failures are thrown, never defaulted, and every backup carries an id, so a phone refuses to upload over a backup written by another phone it hasn't seen yet.
-- **Two phones, one account, no ping-pong.** A restore fires the same database-change events as a user edit; without suppression, two phones would keep re-uploading each other's data. Restores are fenced off from the auto-backup trigger.
-- **Shared phones can't leak data.** The local database records which account owns it, and the local backup file is scoped to the signed-in account, so signing in as someone else never surfaces the previous user's books.
+- **Lab accuracy is not the real number.** Most plant-disease projects report ~99% on PlantVillage — single leaves on plain backgrounds — and stop. This one holds out a separate set of real field photos, reports it first, and shows it inside the app.
+- **The per-crop split tells the truth the average hides.** Rice, the only crop with real Bangladeshi field training data, works (94%). Tomato, trained mostly on lab images, does not yet (45%). Same model, same test set.
 
-**Engineering** — feature-first structure across 12 modules · Drift schema v8 with migrations · per-user Firestore security rules.
+**Engineering** — near-duplicate grouping with a leakage assertion that refuses to write a bad split · INT8 calibrated on field and lab images · inference and Grad-CAM in background isolates, raw 0–255 pixels with a test that fails if anything normalises them · SQLite history · EN + BN · **42 Python tests, 234 Flutter tests including screen goldens**.
 
-*Status: v2.0.1 is preparing for its first Google Play release; the repository still holds the earlier v1 snapshot until then.*
+> Decision support, not a diagnosis. Treatment with financial consequences should be confirmed with an agricultural extension officer.
 
-🔗 [Repository](https://github.com/Art3MasA005/Ledgerly-Business-Finance-Manager)
+🔗 [Repository](https://github.com/Art3MasA005/crop-doctor-bd)
+
+---
+
+### 🩺 DiaVision — Diabetes Risk Screening
+
+`Python` `FastAPI` `PostgreSQL` `Flutter` `ONNX` `LLM`
+
+Eleven questions, no blood test, about two minutes — and back comes a **calibrated risk range** for undetected high blood sugar, plus the two or three things a person can actually change. English and Bangla. Bangladesh-first, built as a localisation engine.
+
+- 📷 **Calorie estimate from a photo** — AI finds each food on the plate, boxes it and estimates the portion; the user confirms every item, the total is a range, and the photo is never stored
+- 💬 **AI coach that already knows you** — answers from the user's own profile, meals, glucose readings and steps, in English or Bangla; medication questions are stopped by a safety guard before they reach the model
+- 🍛 **Calorie and carb tracker** — calories and carbohydrates against goals kept inside safe limits, glycemic load, water, and food search in Bangla, English or *murgir jhol*-style transliteration
+
+<p align="center">
+  <img src="assets/diavision/home.webp" width="155" alt="Home with the risk trend" />
+  <img src="assets/diavision/risk.webp" width="155" alt="Risk result with lab interpretation" />
+  <img src="assets/diavision/scan_review.webp" width="155" alt="Foods found on a photographed plate" />
+  <img src="assets/diavision/coach.webp" width="155" alt="AI coach answering from the user's data" />
+  <img src="assets/diavision/tracker.webp" width="155" alt="Calorie and carb tracker" />
+</p>
+
+**Model results** — held out by whole NHANES cycle, scored on the people the app is for: 18,568 adults with no diabetes diagnosis (931 undiagnosed cases)
+
+| Metric | Value |
+|---|---|
+| AUC-ROC (2011–2018, out-of-cycle) | **0.759** |
+| AUC-ROC on new 2021–2023 data | **0.764** |
+| Observed : expected cases (1.0 = perfect) | **0.94** |
+| Expected calibration error | **0.004** |
+
+**Worth reading about: I audited my own model**
+
+- **The first numbers did not hold up.** The model first reported AUC 0.810 with 85.1% / 66.9% sensitivity / specificity. Re-checked properly, those came from a cut-off chosen on the test set, a model comparison across different test sets, and a cut-off re-tuned on external data. The first model also told undiagnosed users their risk was about three times higher than it really was.
+- **The fix was calibration, not a bigger model.** Recalibrating on undiagnosed adults brought observed : expected from 0.33 to 0.94, under a testing plan locked in Git before the new data was opened. A plain logistic regression did as well (0.757). Full write-up in [Research](#research).
+
+**Engineering** — FastAPI + PostgreSQL with alembic migrations and row-level security · Flutter client in EN + BN, light + dark · vision and coach on an LLM through OpenRouter, behind red-flag, medication and dose guards · **179 backend tests, 73 Flutter tests including 44 screen goldens** · feature contract frozen in `feature_spec.json` before the schema was written against it.
+
+> Not a medical device. It does not diagnose or treat anything and has been reviewed by no medical regulator.
+
+🔗 [Repository](https://github.com/Art3MasA005/DiaVision)
 
 ---
 
@@ -364,120 +464,6 @@ Two mitigations are implemented and measured against each other: a shared cross-
 *Status: in progress. Backend pipeline, retrieval, streaming and most of the app are complete and tested; the source viewer and admin screens are pending. The comparative ablation that would settle which mitigation wins is blocked on a real bilingual corpus — and the repo says so rather than hiding it.*
 
 🔗 [Repository](https://github.com/Art3MasA005/Bulletin)
-
----
-
-### 🩺 DiaVision — Diabetes Risk Screening
-
-`Python` `FastAPI` `PostgreSQL` `Flutter` `ONNX` `LLM`
-
-Eleven questions, no blood test, about two minutes — and back comes a **calibrated risk range** for undetected high blood sugar, plus the two or three things a person can actually change. English and Bangla. Bangladesh-first, built as a localisation engine.
-
-- 📷 **Calorie estimate from a photo** — AI finds each food on the plate, boxes it and estimates the portion; the user confirms every item, the total is a range, and the photo is never stored
-- 💬 **AI coach that already knows you** — answers from the user's own profile, meals, glucose readings and steps, in English or Bangla; medication questions are stopped by a safety guard before they reach the model
-- 🍛 **Calorie and carb tracker** — calories and carbohydrates against goals kept inside safe limits, glycemic load, water, and food search in Bangla, English or *murgir jhol*-style transliteration
-
-<p align="center">
-  <img src="assets/diavision/home.webp" width="155" alt="Home with the risk trend" />
-  <img src="assets/diavision/risk.webp" width="155" alt="Risk result with lab interpretation" />
-  <img src="assets/diavision/scan_review.webp" width="155" alt="Foods found on a photographed plate" />
-  <img src="assets/diavision/coach.webp" width="155" alt="AI coach answering from the user's data" />
-  <img src="assets/diavision/tracker.webp" width="155" alt="Calorie and carb tracker" />
-</p>
-
-**Model results** — held out by whole NHANES cycle, scored on the people the app is for: 18,568 adults with no diabetes diagnosis (931 undiagnosed cases)
-
-| Metric | Value |
-|---|---|
-| AUC-ROC (2011–2018, out-of-cycle) | **0.759** |
-| AUC-ROC on new 2021–2023 data | **0.764** |
-| Observed : expected cases (1.0 = perfect) | **0.94** |
-| Expected calibration error | **0.004** |
-
-**Worth reading about: I audited my own model**
-
-- **The first numbers did not hold up.** The model first reported AUC 0.810 with 85.1% / 66.9% sensitivity / specificity. Re-checked properly, those came from a cut-off chosen on the test set, a model comparison across different test sets, and a cut-off re-tuned on external data. The first model also told undiagnosed users their risk was about three times higher than it really was.
-- **The fix was calibration, not a bigger model.** Recalibrating on undiagnosed adults brought observed : expected from 0.33 to 0.94, under a testing plan locked in Git before the new data was opened. A plain logistic regression did as well (0.757). Full write-up in [Research](#research).
-
-**Engineering** — FastAPI + PostgreSQL with alembic migrations and row-level security · Flutter client in EN + BN, light + dark · vision and coach on an LLM through OpenRouter, behind red-flag, medication and dose guards · **179 backend tests, 73 Flutter tests including 44 screen goldens** · feature contract frozen in `feature_spec.json` before the schema was written against it.
-
-> Not a medical device. It does not diagnose or treat anything and has been reviewed by no medical regulator.
-
-🔗 [Repository](https://github.com/Art3MasA005/DiaVision)
-
----
-
-### 🌾 Crop Doctor BD — On-Device Plant Disease Detection
-
-`Python` `TensorFlow` `TFLite` `Flutter` `Riverpod`
-
-Photograph a leaf, find out what is wrong with it — **offline, in Bangla or English**. An Android app for farmers in Bangladesh that recognises 14 diseases and healthy leaves across rice, potato, tomato and corn, entirely on the phone.
-
-- 🔍 **Shows where it looked** — a Grad-CAM overlay keeps the part of the leaf the model used bright and dims the rest, computed on the phone by a second INT8 model
-- 🤚 **Says when it is not sure** — below 60% confidence it names no disease and asks for a better photo; anything that is not a supported leaf is turned away
-- 📖 **Quotes its advice** — symptoms, treatment and prevention quoted word for word from BRRI, BARI, BWMRI and DAE, with the page: the Bangla original, or a marked English translation that keeps every dose as printed; where no source exists it says *Not verified yet*
-- 📊 **Honest about accuracy** — a *How reliable is this?* screen shows field and lab accuracy per crop, and what the app cannot do
-
-<p align="center">
-  <img src="assets/cropdoctor/splash.gif" width="155" alt="Launch animation" />
-  <img src="assets/cropdoctor/signin.gif" width="155" alt="Sign in, with swaying leaves" />
-  <img src="assets/cropdoctor/signup.gif" width="155" alt="Create account" />
-  <img src="assets/cropdoctor/home.gif" width="155" alt="Home: pick a crop and see the last scan" />
-</p>
-
-<p align="center"><sub>Diagnosis, Grad-CAM, sourced treatment and the other screens are in the <a href="https://github.com/Art3MasA005/crop-doctor-bd#what-the-app-does">repository</a> and on my <a href="https://codewithyeasir.vercel.app/#projects">portfolio</a>.</sub></p>
-
-**Model results** — EfficientNetV2-B0, scored on photos it never trained on (the INT8 build shipped in the app is within 0.5 points on field photos)
-
-| Test set | Accuracy |
-|---|---|
-| Real field photos (`test_field`, 1,189) | **83%** |
-| Lab photos (`test_lab`, 1,515) | 94% |
-| Rice / tomato field photos (`test_field`) | 94% / 45% |
-| Non-leaf photos turned away (`test_field`, 360) | 99% |
-
-**Worth reading about: the lab → field gap**
-
-- **Lab accuracy is not the real number.** Most plant-disease projects report ~99% on PlantVillage — single leaves on plain backgrounds — and stop. This one holds out a separate set of real field photos, reports it first, and shows it inside the app.
-- **The per-crop split tells the truth the average hides.** Rice, the only crop with real Bangladeshi field training data, works (94%). Tomato, trained mostly on lab images, does not yet (45%). Same model, same test set.
-
-**Engineering** — near-duplicate grouping with a leakage assertion that refuses to write a bad split · INT8 calibrated on field and lab images · inference and Grad-CAM in background isolates, raw 0–255 pixels with a test that fails if anything normalises them · SQLite history · EN + BN · **42 Python tests, 234 Flutter tests including screen goldens**.
-
-> Decision support, not a diagnosis. Treatment with financial consequences should be confirmed with an agricultural extension officer.
-
-🔗 [Repository](https://github.com/Art3MasA005/crop-doctor-bd)
-
----
-
-### 🔐 SafeText — AES &amp; RSA Secure Messaging
-
-`Cryptography` `Cybersecurity`
-
-Hybrid encryption tool combining **AES** for message confidentiality with **RSA** for secure key exchange — end-to-end encryption and decryption of text messages.
-
-🔗 [Repository](https://github.com/Art3MasA005/SafeText)
-
----
-
-### 🧬 DNA Match — Sequence Similarity Tool
-
-`C` `Algorithms` `Dynamic Programming`
-
-DNA sequence similarity analysis using the **Longest Common Subsequence (LCS)** algorithm, with a formal write-up of the approach and complexity analysis.
-
-🔗 [Repository](https://github.com/Art3MasA005/DNA_Match--Sequence-Similarity-Tool-using-Longest-Common-Subsequence--LCS-) · 📄 [Report](https://www.overleaf.com/read/svhcnnvncfyv#1fd054)
-
-<details>
-<summary><b>More projects</b></summary>
-
-<br>
-
-- **NetMeter** — network speed and usage monitoring utility
-- **E-commerce App** — Flutter storefront with cart, checkout and order flow
-- **WhatsApp Clone** — messaging UI and real-time chat implementation
-- **Flutter ToDo App** — task manager with local persistence
-
-</details>
 
 ---
 
