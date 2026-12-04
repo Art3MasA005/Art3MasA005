@@ -49,6 +49,8 @@ I build **cross-platform mobile applications** and the **intelligence that runs 
 ![Drift](https://img.shields.io/badge/Drift-0175C2?style=flat-square&logo=dart&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 
+*Responsive UI · map integration · payment integration · offline-first sync · English/Bangla localisation · biometric sign-in · on-device ML · custom animations · accessibility (200% text, reduced motion) · widget &amp; golden tests*
+
 **Machine Learning &amp; AI**
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
