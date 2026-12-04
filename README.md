@@ -227,7 +227,7 @@ AI agents and n8n workflows that do real work, retrieval across Bangla and Engli
 
 ### 🤖 Sora — Self-Hosted Personal AI Assistant
 
-`Python` `FastAPI` `Flutter` `PostgreSQL` `pgvector` `Android` `Windows`
+`Python` `FastAPI` `Flutter` `PostgreSQL` `pgvector` `Whisper` `ONNX` `Android` `Windows`
 
 A **full-stack, self-hosted AI assistant** that runs on a personal Windows PC and an Android phone simultaneously. Talk to it by text or voice, in English, Bangla or a mix of both — it controls both devices, automates Google Workspace, remembers people and facts, runs routines on its own, and asks before doing anything risky.
 
@@ -262,7 +262,7 @@ A **full-stack, self-hosted AI assistant** that runs on a personal Windows PC an
 
 ### 🌾 Crop Doctor BD — On-Device Plant Disease Detection
 
-`Python` `TensorFlow` `TFLite` `Flutter` `Riverpod`
+`Python` `TensorFlow` `TFLite` `EfficientNetV2` `Flutter` `Riverpod`
 
 Photograph a leaf, find out what is wrong with it — **offline, in Bangla or English**. An Android app for farmers in Bangladesh that recognises 14 diseases and healthy leaves across rice, potato, tomato and corn, entirely on the phone.
 
@@ -304,7 +304,7 @@ Photograph a leaf, find out what is wrong with it — **offline, in Bangla or En
 
 ### 🔎 Bulletin — Bilingual Document Retrieval for Universities
 
-`FastAPI` `PostgreSQL/pgvector` `Flutter` `Riverpod` `RAG`
+`FastAPI` `PostgreSQL/pgvector` `OpenRouter` `Flutter` `Riverpod` `RAG`
 
 An institution publishes its academic calendar, exam routines, fee schedules and notices once. Students and teachers ask in **English or Bangla** — optionally attaching their own class routine — and get answers grounded strictly in those documents, **with the page to prove every one**.
 
@@ -345,7 +345,7 @@ Two mitigations are implemented and measured against each other: a shared cross-
 
 ### 🩺 DiaVision — Diabetes Risk Screening
 
-`Python` `FastAPI` `PostgreSQL` `Flutter` `ONNX` `LLM`
+`Python` `FastAPI` `PostgreSQL` `Flutter` `ONNX` `LLM` `OpenRouter`
 
 Eleven questions, no blood test, about two minutes — and back comes a **calibrated risk range** for undetected high blood sugar, plus the two or three things a person can actually change. English and Bangla. Bangladesh-first, built as a localisation engine.
 
