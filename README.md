@@ -124,38 +124,32 @@ Designed and built the **Flutter mobile app** for a multi-vendor e-commerce mark
 
 ### 📞 KothaAI VoiceDesk — Bangla AI Call Agent for Online Shops
 
-`Python` `FastAPI` `LiveKit` `Gemini Live` `Next.js` `Supabase` `pgvector` `n8n`
+`Python` `FastAPI` `LiveKit` `Gemini Live` `Supabase` `pgvector` `n8n` `Telegram`
 
-A customer-service agent that **takes voice calls in the browser and chats on the website**, in **Bangla, English or Banglish**. It answers product and offer questions from live shop data, tracks orders, and cancels or edits cash-on-delivery orders, but only after checking who is asking. One shared brain serves both the call and the chat.
-
-<img src="assets/kothaai/cover.webp" alt="KothaBot chat on the Deshi Bazar demo storefront, answering a question about current offers" width="100%" />
-
-<p align="center">
-  <img src="assets/kothaai/support_panel.webp" width="32%" alt="Support panel in Bangla with chat and voice call buttons" />
-  <img src="assets/kothaai/admin_conversation.webp" width="32%" alt="Staff view: transcript next to the tool-call audit" />
-  <img src="assets/kothaai/n8n_workflows.webp" width="32%" alt="n8n workflows for Telegram alerts and customer emails" />
-</p>
+An AI customer-support agent for an online shop. Customers can **call it from the browser or chat with it**, in **Bangla, English or Banglish**, and it answers their questions and handles their orders, 24/7. One shared AI brain serves both the call and the chat.
 
 **What it does**
 
 | | |
 |---|---|
-| Voice calls | Start a call from the website; speech-to-speech with Gemini Live, a short filler line while a tool runs, interruptions handled, and typed digits as a fallback for order numbers |
-| Chat | The same agent in a website widget, streamed over SSE; replies are rendered as plain text, with links only to the shop's own domain |
-| Orders | Status, cancel, change one item's quantity, or change the delivery address after an email code. Each change is read back and runs only after the customer says yes |
-| Shop knowledge | Live products and offers; policy answers retrieved with pgvector, below a confidence floor it says it is not sure and offers a human |
-| Staff panel | Live orders with an AI badge on agent changes, transcripts beside the tool-call audit, approval queue for refunds and discounts, and metrics. Viewers see only redacted data |
-| Owner on Telegram | New-order and handoff alerts; the owner starts or stops offers and confirms or rejects orders by message, through n8n |
+| Answers questions | Prices, stock and running offers from the live shop database; delivery and return policy from the shop's documents (RAG with pgvector) |
+| Handles orders | Checks an order's status, cancels it, changes a quantity, or changes the delivery address, but only after verifying the customer |
+| Voice calls | Natural speech-to-speech with Gemini Live over LiveKit; handles interruptions and says a short filler line while it looks something up |
+| Knows its limits | Refunds and discounts always go to a human for approval; it can hand the customer over to a person |
+| Owner on Telegram | New-order and hand-off alerts; the owner confirms orders and starts or stops discounts with a simple message, through n8n |
+| Customer emails | Verification codes, order confirmations, approval decisions and conversation summaries, sent automatically by n8n |
 
-**Engineering worth reading about**
+<img src="assets/kothaai/n8n_workflows.webp" alt="n8n workflows: Telegram alerts for the owner and automatic emails for customers" width="100%" />
 
-- **The LLM proposes, the backend decides.** The model never touches the database. Every change goes prepare → read-back → customer yes → commit with an idempotency key, and after verification the order id comes from the session, never from the tool arguments, so the agent cannot be talked into someone else's order.
-- **A jailbroken prompt still can't change an order.** Verification, lockout after repeated wrong answers, one-time codes, rate limits and approval rules all live on the server. A red-team suite of 30 attacks (fake admins, "yes" before any read-back, replayed commits, an instruction planted inside a knowledge-base document) runs in CI; against the real agent, **30/30 were blocked**.
-- **Measured against a simulated customer.** 50 scenarios in three languages: one model plays the customer, a different model judges only language and politeness, and order outcomes are asserted from the database and audit log. **49/50 completed, 0 unauthorized changes.** The suite caught a real bug, preparing and committing in a single turn, which the backend now refuses.
-- **Personal data never reaches the logs.** Phone numbers, emails and codes are redacted before anything is logged, traced or stored, and every tool call goes to an append-only audit table with no update or delete grant.
-- **Nothing on the live path waits for automation.** Alerts and emails leave through a database outbox as HMAC-signed events, and each n8n workflow checks the signature before it does anything.
+**Why it is safe**
 
-**Engineering** — shared `agent_core` used by both the LiveKit voice worker and the chat endpoint · FastAPI services behind a `ShopAdapter` · Supabase Postgres with Row Level Security on every table · Next.js storefront and staff panel · **520 Python tests** against an embedded Postgres.
+- **The AI suggests, the backend decides.** The model never touches the database. It can only call tools, and the server checks every rule.
+- **Every change is confirmed.** The agent reads the change back, and it only happens after the customer says "yes".
+- **Tricks don't work.** I attacked it with 30 prompt-injection attempts (fake admins, hidden instructions, fake "yes" answers): **30/30 blocked**.
+- **Tested like a real customer.** 50 conversations in three languages, with one AI playing the customer and another judging the replies: **49/50 completed, 0 unauthorized changes**.
+- **Privacy first.** Phone numbers, emails and codes are hidden before anything is logged, and every action is written to an audit log that cannot be edited.
+
+**Built with** — FastAPI backend · LiveKit voice worker · Supabase Postgres with Row Level Security · n8n with HMAC-signed webhooks · **520 automated tests**.
 
 🔗 [Repository](https://github.com/Art3MasA005/KothaAI-VoiceDesk)
 
