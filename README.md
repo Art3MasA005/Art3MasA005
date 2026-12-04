@@ -110,7 +110,19 @@ I build **cross-platform mobile applications** and the **intelligence that runs 
 
 ## 📱 Mobile Apps — Flutter
 
-Flutter apps built for real users: a bilingual digital wallet, a small-business ledger and a multi-vendor marketplace.
+Flutter apps built for real users: a multi-vendor marketplace, a bilingual digital wallet and a small-business ledger.
+
+### 🌿 AmarPlants — E-commerce Mobile App
+
+`Flutter`
+
+> 🔒 **Confidential industry project.** The source code is in a private repository and the product details are not shared.
+
+Designed and built the **Flutter mobile app** for a multi-vendor e-commerce marketplace.
+
+<img src="assets/amarplants-showcase.webp" alt="AmarPlants" />
+
+---
 
 ### 💜 Lumo — Bilingual Digital Wallet on a Double-Entry Ledger
 
@@ -196,18 +208,6 @@ A shopkeeper's credit book (*baki khata*) on the phone. Customers and suppliers,
 
 🔗 [Repository](https://github.com/Art3MasA005/Ledgerly-Business-Finance-Manager)
 
----
-
-### 🌿 AmarPlants — E-commerce Mobile App
-
-`Flutter`
-
-> 🔒 **Confidential industry project.** The source code is in a private repository and the product details are not shared.
-
-Designed and built the **Flutter mobile app** for a multi-vendor e-commerce marketplace.
-
-<img src="assets/amarplants-showcase.webp" alt="AmarPlants" />
-
 <details>
 <summary><b>More Flutter projects</b></summary>
 
@@ -224,67 +224,6 @@ Designed and built the **Flutter mobile app** for a multi-vendor e-commerce mark
 ## 🤖 AI, Machine Learning &amp; Automation
 
 AI agents and n8n workflows that do real work, retrieval across Bangla and English, and models judged on the data they will actually meet.
-
-### 📞 KothaAI VoiceDesk — Bangla AI Call Agent for Online Shops
-
-`Python` `FastAPI` `LiveKit` `Gemini Live` `Supabase` `pgvector` `n8n` `Telegram`
-
-An AI customer-support agent for an online shop. Customers can **call it from the browser or chat with it**, in **Bangla, English or Banglish**, and it answers their questions and handles their orders, 24/7. One shared AI brain serves both the call and the chat.
-
-**What it does**
-
-| | |
-|---|---|
-| Answers questions | Prices, stock and running offers from the live shop database; delivery and return policy from the shop's documents (RAG with pgvector) |
-| Handles orders | Checks an order's status, cancels it, changes a quantity, or changes the delivery address, but only after verifying the customer |
-| Voice calls | Natural speech-to-speech with Gemini Live over LiveKit; handles interruptions and says a short filler line while it looks something up |
-| Knows its limits | Refunds and discounts always go to a human for approval; it can hand the customer over to a person |
-| Owner on Telegram | New-order and hand-off alerts; the owner confirms orders and starts or stops discounts with a simple message, through n8n |
-| Customer emails | Verification codes, order confirmations, approval decisions and conversation summaries, sent automatically by n8n |
-
-<img src="assets/kothaai/n8n_workflows.webp" alt="n8n workflows: Telegram alerts for the owner and automatic emails for customers" width="100%" />
-
-> **Note:** n8n is used only for verification-code emails, notifications and the shop owner's admin commands on Telegram. The AI agent itself (voice calls, chat and all order logic) is Python code, and it is all in the [repository](https://github.com/Art3MasA005/KothaAI-VoiceDesk).
-
-**Why it is safe**
-
-- **The AI suggests, the backend decides.** The model never touches the database. It can only call tools, and the server checks every rule.
-- **Every change is confirmed.** The agent reads the change back, and it only happens after the customer says "yes".
-- **Tricks don't work.** I attacked it with 30 prompt-injection attempts (fake admins, hidden instructions, fake "yes" answers): **30/30 blocked**.
-- **Tested like a real customer.** 50 conversations in three languages, with one AI playing the customer and another judging the replies: **49/50 completed, 0 unauthorized changes**.
-- **Privacy first.** Phone numbers, emails and codes are hidden before anything is logged, and every action is written to an audit log that cannot be edited.
-
-**Built with** — FastAPI backend · LiveKit voice worker · Supabase Postgres with Row Level Security · n8n with HMAC-signed webhooks · **520 automated tests**.
-
-🔗 [Repository](https://github.com/Art3MasA005/KothaAI-VoiceDesk)
-
----
-
-### 🌙 Luna — Multi-Agent Personal AI Assistant on n8n
-
-`n8n` `AI Agents` `OpenRouter` `Gemini` `Groq` `Deepgram` `Telegram` `Gmail` `Google Calendar` `Google Sheets` `PostgreSQL`
-
-A personal assistant you talk to on **Telegram or web chat**. Send a text, a voice note, a PDF or an image; the main agent, **Luna**, understands the request and hands it to the right **specialist agent** for email, contacts, calendar or images.
-
-<img src="assets/luna/workflow.webp" alt="Luna n8n workflow: inputs on the left, the Luna agent in the middle, specialist agents below and replies and email triage on the right" width="100%" />
-
-**What it does**
-
-| | |
-|---|---|
-| Any kind of message | Voice notes are transcribed with Deepgram, and PDFs and images are read, so the agent always works with text |
-| Email agent | Reads and sends Gmail, looks up contacts, checks the weather and searches the web |
-| Contact agent | Adds, finds, updates and deletes contacts in Google Sheets |
-| Timekeeper agent | Creates, moves and deletes Google Calendar events and checks free time |
-| Images | A Prompt Engineer agent (Groq) improves the idea first, then an image model draws it |
-| Inbox triage | Every new email is labelled by Gemini, and the important ones are forwarded to Telegram |
-| Replies | As a text message or as a voice message |
-
-**Built with** — n8n AI agents with tool calling · OpenRouter, Gemini and Groq models · Deepgram speech-to-text and text-to-speech · PostgreSQL chat memory for each agent · Gmail, Google Calendar and Google Sheets APIs.
-
-📄 [Project report (PDF)](https://codewithyeasir.vercel.app/Luna_Report.pdf)
-
----
 
 ### 🤖 Sora — Self-Hosted Personal AI Assistant
 
@@ -363,6 +302,47 @@ Photograph a leaf, find out what is wrong with it — **offline, in Bangla or En
 
 ---
 
+### 🔎 Bulletin — Bilingual Document Retrieval for Universities
+
+`FastAPI` `PostgreSQL/pgvector` `Flutter` `Riverpod` `RAG`
+
+An institution publishes its academic calendar, exam routines, fee schedules and notices once. Students and teachers ask in **English or Bangla** — optionally attaching their own class routine — and get answers grounded strictly in those documents, **with the page to prove every one**.
+
+<p align="center">
+  <img src="assets/bulletin/splash.gif" width="155" alt="Launch animation: a panda waves, then the wordmark appears" />
+  <img src="assets/bulletin/home.webp" width="155" alt="Home" />
+  <img src="assets/bulletin/model_menu.webp" width="155" alt="Choosing one of five models" />
+  <img src="assets/bulletin/chat_answer.webp" width="155" alt="A cited answer with source cards" />
+  <img src="assets/bulletin/settings.webp" width="155" alt="Settings" />
+</p>
+
+**The problem** — language mismatch between question and source is a *silent* retrieval failure. Hybrid search fuses a dense arm with a lexical arm; an English query and a Bangla chunk share **zero tokens**, so the lexical arm returns empty and search quietly collapses to dense alone — precisely where dense is least reliable, because Bangla PDFs in this region often use legacy ASCII-mapped fonts that extract as garbage. No exception, no warning, just a confident "not found."
+
+Two mitigations are implemented and measured against each other: a shared cross-lingual embedding space, and query translation that buys the lexical arm back for one round trip.
+
+**What has actually been measured**
+
+| | |
+|---|---|
+| Cross-lingual top-1 rank accuracy (20 domain pairs) | **100%**, cosine margin **+0.386** |
+| Hybrid ablation | dense owns prose (MRR 0.98) · lexical owns course codes (0.94) · only the fusion never loses a document |
+| Gold set, 62 questions | **15/15** unanswerable refused · **0** answers invented a fact |
+| Tests | 391 backend · 138 Flutter (Bangla at 200% text scale asserted) |
+
+**Correctness enforced structurally, not by convention**
+
+- **The audience filter lives in the SQL, not in post-processing.** Post-filtering leaks through the not-found boundary — a student learns a teacher-scoped document exists from the shape of the refusal. A test asserts the `WHERE` clause precedes the `ORDER BY`.
+- **Chat attachments never enter the vector index.** The `attachments` table has no embedding column, so one student's personal routine can never be retrieved for another student's query.
+- **Below the retrieval score floor, the LLM is never called.** The plan returned in that case carries no messages — there is nothing to send.
+
+**The app** — a Flutter client in orange, with a launch animation of a waving panda, a model picker (five cheap models, chosen by key from a server-side allow-list, so an OpenRouter id never reaches the phone), a chat thread with working steps, a streamed answer and sources that open in place, settings with an edge-swipe back, and an attach sheet that states the privacy rule where the choice is made.
+
+*Status: in progress. Backend pipeline, retrieval, streaming and most of the app are complete and tested; the source viewer and admin screens are pending. The comparative ablation that would settle which mitigation wins is blocked on a real bilingual corpus — and the repo says so rather than hiding it.*
+
+🔗 [Repository](https://github.com/Art3MasA005/Bulletin)
+
+---
+
 ### 🩺 DiaVision — Diabetes Risk Screening
 
 `Python` `FastAPI` `PostgreSQL` `Flutter` `ONNX` `LLM`
@@ -403,6 +383,67 @@ Eleven questions, no blood test, about two minutes — and back comes a **calibr
 
 ---
 
+### 📞 KothaAI VoiceDesk — Bangla AI Call Agent for Online Shops
+
+`Python` `FastAPI` `LiveKit` `Gemini Live` `Supabase` `pgvector` `n8n` `Telegram`
+
+An AI customer-support agent for an online shop. Customers can **call it from the browser or chat with it**, in **Bangla, English or Banglish**, and it answers their questions and handles their orders, 24/7. One shared AI brain serves both the call and the chat.
+
+**What it does**
+
+| | |
+|---|---|
+| Answers questions | Prices, stock and running offers from the live shop database; delivery and return policy from the shop's documents (RAG with pgvector) |
+| Handles orders | Checks an order's status, cancels it, changes a quantity, or changes the delivery address, but only after verifying the customer |
+| Voice calls | Natural speech-to-speech with Gemini Live over LiveKit; handles interruptions and says a short filler line while it looks something up |
+| Knows its limits | Refunds and discounts always go to a human for approval; it can hand the customer over to a person |
+| Owner on Telegram | New-order and hand-off alerts; the owner confirms orders and starts or stops discounts with a simple message, through n8n |
+| Customer emails | Verification codes, order confirmations, approval decisions and conversation summaries, sent automatically by n8n |
+
+<img src="assets/kothaai/n8n_workflows.webp" alt="n8n workflows: Telegram alerts for the owner and automatic emails for customers" width="100%" />
+
+> **Note:** n8n is used only for verification-code emails, notifications and the shop owner's admin commands on Telegram. The AI agent itself (voice calls, chat and all order logic) is Python code, and it is all in the [repository](https://github.com/Art3MasA005/KothaAI-VoiceDesk).
+
+**Why it is safe**
+
+- **The AI suggests, the backend decides.** The model never touches the database. It can only call tools, and the server checks every rule.
+- **Every change is confirmed.** The agent reads the change back, and it only happens after the customer says "yes".
+- **Tricks don't work.** I attacked it with 30 prompt-injection attempts (fake admins, hidden instructions, fake "yes" answers): **30/30 blocked**.
+- **Tested like a real customer.** 50 conversations in three languages, with one AI playing the customer and another judging the replies: **49/50 completed, 0 unauthorized changes**.
+- **Privacy first.** Phone numbers, emails and codes are hidden before anything is logged, and every action is written to an audit log that cannot be edited.
+
+**Built with** — FastAPI backend · LiveKit voice worker · Supabase Postgres with Row Level Security · n8n with HMAC-signed webhooks · **520 automated tests**.
+
+🔗 [Repository](https://github.com/Art3MasA005/KothaAI-VoiceDesk)
+
+---
+
+### 🌙 Luna — Multi-Agent Personal AI Assistant on n8n
+
+`n8n` `AI Agents` `OpenRouter` `Gemini` `Groq` `Deepgram` `Telegram` `Gmail` `Google Calendar` `Google Sheets` `PostgreSQL`
+
+A personal assistant you talk to on **Telegram or web chat**. Send a text, a voice note, a PDF or an image; the main agent, **Luna**, understands the request and hands it to the right **specialist agent** for email, contacts, calendar or images.
+
+<img src="assets/luna/workflow.webp" alt="Luna n8n workflow: inputs on the left, the Luna agent in the middle, specialist agents below and replies and email triage on the right" width="100%" />
+
+**What it does**
+
+| | |
+|---|---|
+| Any kind of message | Voice notes are transcribed with Deepgram, and PDFs and images are read, so the agent always works with text |
+| Email agent | Reads and sends Gmail, looks up contacts, checks the weather and searches the web |
+| Contact agent | Adds, finds, updates and deletes contacts in Google Sheets |
+| Timekeeper agent | Creates, moves and deletes Google Calendar events and checks free time |
+| Images | A Prompt Engineer agent (Groq) improves the idea first, then an image model draws it |
+| Inbox triage | Every new email is labelled by Gemini, and the important ones are forwarded to Telegram |
+| Replies | As a text message or as a voice message |
+
+**Built with** — n8n AI agents with tool calling · OpenRouter, Gemini and Groq models · Deepgram speech-to-text and text-to-speech · PostgreSQL chat memory for each agent · Gmail, Google Calendar and Google Sheets APIs.
+
+📄 [Project report (PDF)](https://codewithyeasir.vercel.app/Luna_Report.pdf)
+
+---
+
 ### 🛡️ SentinelAI — Intrusion Detection Under Drift and Unseen Attacks
 
 `Python` `FastAPI` `scikit-learn` `LightGBM` `PyTorch` `Flutter`
@@ -423,47 +464,6 @@ Intrusion detectors are trained once, then meet traffic that drifts and attack t
 **Engineering** — FastAPI + SQLite backend with replay workers and GPU training · Flutter Windows desktop app with 11 pages in light and dark frosted-glass themes · per-user Windows installer, and the app starts and stops its own backend · **94 backend tests, 11 Flutter tests**.
 
 *Status: research platform complete. [Code, experiment plans and reproduction steps](https://github.com/Art3MasA005/sentinelai) are public.*
-
----
-
-### 🔎 Bulletin — Bilingual Document Retrieval for Universities
-
-`FastAPI` `PostgreSQL/pgvector` `Flutter` `Riverpod` `RAG`
-
-An institution publishes its academic calendar, exam routines, fee schedules and notices once. Students and teachers ask in **English or Bangla** — optionally attaching their own class routine — and get answers grounded strictly in those documents, **with the page to prove every one**.
-
-<p align="center">
-  <img src="assets/bulletin/splash.gif" width="155" alt="Launch animation: a panda waves, then the wordmark appears" />
-  <img src="assets/bulletin/home.webp" width="155" alt="Home" />
-  <img src="assets/bulletin/model_menu.webp" width="155" alt="Choosing one of five models" />
-  <img src="assets/bulletin/chat_answer.webp" width="155" alt="A cited answer with source cards" />
-  <img src="assets/bulletin/settings.webp" width="155" alt="Settings" />
-</p>
-
-**The problem** — language mismatch between question and source is a *silent* retrieval failure. Hybrid search fuses a dense arm with a lexical arm; an English query and a Bangla chunk share **zero tokens**, so the lexical arm returns empty and search quietly collapses to dense alone — precisely where dense is least reliable, because Bangla PDFs in this region often use legacy ASCII-mapped fonts that extract as garbage. No exception, no warning, just a confident "not found."
-
-Two mitigations are implemented and measured against each other: a shared cross-lingual embedding space, and query translation that buys the lexical arm back for one round trip.
-
-**What has actually been measured**
-
-| | |
-|---|---|
-| Cross-lingual top-1 rank accuracy (20 domain pairs) | **100%**, cosine margin **+0.386** |
-| Hybrid ablation | dense owns prose (MRR 0.98) · lexical owns course codes (0.94) · only the fusion never loses a document |
-| Gold set, 62 questions | **15/15** unanswerable refused · **0** answers invented a fact |
-| Tests | 391 backend · 138 Flutter (Bangla at 200% text scale asserted) |
-
-**Correctness enforced structurally, not by convention**
-
-- **The audience filter lives in the SQL, not in post-processing.** Post-filtering leaks through the not-found boundary — a student learns a teacher-scoped document exists from the shape of the refusal. A test asserts the `WHERE` clause precedes the `ORDER BY`.
-- **Chat attachments never enter the vector index.** The `attachments` table has no embedding column, so one student's personal routine can never be retrieved for another student's query.
-- **Below the retrieval score floor, the LLM is never called.** The plan returned in that case carries no messages — there is nothing to send.
-
-**The app** — a Flutter client in orange, with a launch animation of a waving panda, a model picker (five cheap models, chosen by key from a server-side allow-list, so an OpenRouter id never reaches the phone), a chat thread with working steps, a streamed answer and sources that open in place, settings with an edge-swipe back, and an attach sheet that states the privacy rule where the choice is made.
-
-*Status: in progress. Backend pipeline, retrieval, streaming and most of the app are complete and tested; the source viewer and admin screens are pending. The comparative ablation that would settle which mitigation wins is blocked on a real bilingual corpus — and the repo says so rather than hiding it.*
-
-🔗 [Repository](https://github.com/Art3MasA005/Bulletin)
 
 ---
 
