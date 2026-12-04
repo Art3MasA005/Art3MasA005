@@ -141,6 +141,8 @@ An AI customer-support agent for an online shop. Customers can **call it from th
 
 <img src="assets/kothaai/n8n_workflows.webp" alt="n8n workflows: Telegram alerts for the owner and automatic emails for customers" width="100%" />
 
+> **Note:** n8n is used only for verification-code emails, notifications and the shop owner's admin commands on Telegram. The AI agent itself (voice calls, chat and all order logic) is Python code, and it is all in the [repository](https://github.com/Art3MasA005/KothaAI-VoiceDesk).
+
 **Why it is safe**
 
 - **The AI suggests, the backend decides.** The model never touches the database. It can only call tools, and the server checks every rule.
@@ -152,6 +154,32 @@ An AI customer-support agent for an online shop. Customers can **call it from th
 **Built with** — FastAPI backend · LiveKit voice worker · Supabase Postgres with Row Level Security · n8n with HMAC-signed webhooks · **520 automated tests**.
 
 🔗 [Repository](https://github.com/Art3MasA005/KothaAI-VoiceDesk)
+
+---
+
+### 🌙 Luna — Multi-Agent Personal AI Assistant on n8n
+
+`n8n` `AI Agents` `OpenRouter` `Gemini` `Groq` `Deepgram` `Telegram` `Gmail` `Google Calendar` `Google Sheets` `PostgreSQL`
+
+A personal assistant you talk to on **Telegram or web chat**. Send a text, a voice note, a PDF or an image; the main agent, **Luna**, understands the request and hands it to the right **specialist agent** for email, contacts, calendar or images.
+
+<img src="assets/luna/workflow.webp" alt="Luna n8n workflow: inputs on the left, the Luna agent in the middle, specialist agents below and replies and email triage on the right" width="100%" />
+
+**What it does**
+
+| | |
+|---|---|
+| Any kind of message | Voice notes are transcribed with Deepgram, and PDFs and images are read, so the agent always works with text |
+| Email agent | Reads and sends Gmail, looks up contacts, checks the weather and searches the web |
+| Contact agent | Adds, finds, updates and deletes contacts in Google Sheets |
+| Timekeeper agent | Creates, moves and deletes Google Calendar events and checks free time |
+| Images | A Prompt Engineer agent (Groq) improves the idea first, then an image model draws it |
+| Inbox triage | Every new email is labelled by Gemini, and the important ones are forwarded to Telegram |
+| Replies | As a text message or as a voice message |
+
+**Built with** — n8n AI agents with tool calling · OpenRouter, Gemini and Groq models · Deepgram speech-to-text and text-to-speech · PostgreSQL chat memory for each agent · Gmail, Google Calendar and Google Sheets APIs.
+
+📄 [Project report (PDF)](https://codewithyeasir.vercel.app/Luna_Report.pdf)
 
 ---
 
