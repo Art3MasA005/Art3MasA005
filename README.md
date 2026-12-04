@@ -402,7 +402,7 @@ An AI customer-support agent for an online shop. Customers can **call it from th
 | Owner on Telegram | New-order and hand-off alerts; the owner confirms orders and starts or stops discounts with a simple message, through n8n |
 | Customer emails | Verification codes, order confirmations, approval decisions and conversation summaries, sent automatically by n8n |
 
-<img src="assets/kothaai/n8n_workflows.webp" alt="n8n workflows: Telegram alerts for the owner and automatic emails for customers" width="100%" />
+<img src="assets/kothaai/showcase.webp" alt="n8n workflows: Telegram alerts for the owner, automatic emails for customers, and the owner's Telegram command inbox" width="100%" />
 
 > **Note:** n8n is used only for verification-code emails, notifications and the shop owner's admin commands on Telegram. The AI agent itself (voice calls, chat and all order logic) is Python code, and it is all in the [repository](https://github.com/Art3MasA005/KothaAI-VoiceDesk).
 
